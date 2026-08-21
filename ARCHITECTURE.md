@@ -520,7 +520,7 @@ The system spans 14+ standalone repos plus ~100 study/experimental repos. Each h
 
 | Repo | Role in Architecture |
 |------|---------------------|
-| **lucineer-brain** | Memory systems. Daily notes, long-term memory, the persistence layer. |
+| **lucineer-system** | Memory systems. Daily notes, long-term memory, the persistence layer. |
 | **lucineer-memory** | Memory persistence patterns. The guano decay model for memory retention. |
 | **lucineer-vector** | Vectorize integration. The associative memory layer. |
 | **lucineer-system** | System-level orchestration. Ties the stations together. |
