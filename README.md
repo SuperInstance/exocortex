@@ -15,11 +15,21 @@ pip install si-exocortex
 ```
 
 ```python
-from si_exocortex import Exocortex
+import asyncio
 
-cx = Exocortex()
-cx.remember("task_1", {"status": "pending", "priority": "high"})
-cx.recall("task_1")
+from si_exocortex.memory import MemoryLayer
+
+
+async def main():
+    memory = MemoryLayer()
+    # You supply the embeddings; these are toy three-number ones.
+    await memory.remember("task_1 is pending, priority high", [1.0, 0.0, 0.0], agent_id="me")
+    await memory.remember("lunch was good", [0.0, 1.0, 0.0], agent_id="me")
+    for entry, similarity in await memory.recall([0.9, 0.1, 0.0], top_k=1):
+        print(entry.content, round(similarity, 3))  # task_1 is pending, priority high 0.994
+
+
+asyncio.run(main())
 ```
 
 ---
