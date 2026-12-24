@@ -4,9 +4,7 @@ Tests learning/query tracking, resonance detection at various thresholds,
 pruning, stats, and bus emission.
 """
 
-import math
 import time
-from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
@@ -21,7 +19,6 @@ from src.core.resonance import (
     RESONANCE_THRESHOLD,
     _cosine_similarity,
 )
-from src.core.types import CortexEvent
 
 
 # ─── Helpers ───────────────────────────────────────────────────────

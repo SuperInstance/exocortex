@@ -40,7 +40,6 @@ Usage:
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import subprocess
@@ -60,10 +59,7 @@ from mental_state import (
 )
 from branch_simulator import (
     Branch,
-    BranchScore,
     BranchSimulator,
-    ActionPlan,
-    rank_branches,
 )
 
 
@@ -205,7 +201,7 @@ class MentisAdapter:
         # Observation line
         obs_str = self._observation.to_context_string()
         if obs_str:
-            parts.append(f"## Social Context")
+            parts.append("## Social Context")
             parts.append(obs_str)
 
         # Captain's apparent state
@@ -326,7 +322,6 @@ class MentisAdapter:
         observable game state signals.
         """
         bond_level = game_state.get("bond_level", 0)
-        nearby = game_state.get("nearby", [])
         last_build = game_state.get("last_build", "none")
         time_of_day = game_state.get("time_of_day", "")
         weather = game_state.get("weather", "")

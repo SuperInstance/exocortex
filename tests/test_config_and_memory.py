@@ -8,11 +8,9 @@ memory system (hot/warm/cold with LRU, decay, and similarity search).
 import time
 import tempfile
 import pytest
-from pathlib import Path
 
 from src.config import CortexConfig, _parse_duration_days
 from src.memory import MemoryLayer
-from src.core.types import MemoryEntry
 
 
 # ─── Config: Duration Parsing ─────────────────────────────────────────────────
@@ -357,7 +355,7 @@ class TestMemoryLayerAdvanced:
     async def test_get_recent_memories(self):
         ml = MemoryLayer()
         now = time.time()
-        entry = await ml.remember("recent", [1.0], "a1")
+        await ml.remember("recent", [1.0], "a1")
         old_entry = await ml.remember("old", [0.5], "a1")
         old_entry.created_at = now - 3600
         results = await ml.get_recent_memories(since=now - 60)

@@ -5,19 +5,15 @@ Tests for branch_simulator.py — action decomposition, simulation, and scoring.
 import sys
 import os
 
-import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from branch_simulator import (
-    ActionPlan,
-    Branch,
     BranchScore,
     BranchSimulator,
     decompose_action,
     heuristic_score,
     rank_branches,
-    SCORE_WEIGHTS,
 )
 from mental_state import (
     AgentMentalState,

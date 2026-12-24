@@ -4,14 +4,12 @@ Tests for mentis_adapter.py — the integration point between Mentis and the thi
 
 import sys
 import os
-import time
 
-import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from mentis_adapter import MentisAdapter
-from mental_state import MentalState, AgentMentalState
+from mental_state import MentalState
 
 
 # ─── Fixtures ──────────────────────────────────────────────────

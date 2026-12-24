@@ -18,13 +18,10 @@ better than no simulation at all.
 
 from __future__ import annotations
 
-import json
-import math
-import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
-from mental_state import MentalState, AgentMentalState, PartialObservation
+from mental_state import MentalState, PartialObservation
 
 
 # ─── Scoring Weights (from Mentis config.yaml) ─────────────────
@@ -190,7 +187,7 @@ def heuristic_score(
     but it's instant and covers the most common patterns.
     """
     action_type = action.get("type", "wait")
-    plan = decompose_action(action)
+    decompose_action(action)
 
     # Find captain's mental state
     captain = None

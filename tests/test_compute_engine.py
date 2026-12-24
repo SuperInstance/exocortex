@@ -91,7 +91,7 @@ class TestMicroNNPredict:
         nn = MicroNN(input_dim=4, hidden_dim=3, output_dim=4)
         logits = nn.forward([1.0, 0.0, 0.5, 0.3])
         max_l = max(logits)
-        exps = [math.exp(l - max_l) for l in logits]
+        exps = [math.exp(x - max_l) for x in logits]
         total = sum(exps)
         assert abs(total - total) < 0.001  # trivially true, but documents intent
         assert abs(sum(e / total for e in exps) - 1.0) < 0.001

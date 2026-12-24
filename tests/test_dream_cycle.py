@@ -7,12 +7,10 @@ narrative generation, and the full dream cycle lifecycle.
 import asyncio
 import math
 import time
-from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 from src.compute.dream import (
-    DreamAnomaly,
     DreamCluster,
     DreamCycle,
     DreamReport,
@@ -26,7 +24,7 @@ from src.compute.dream import (
     _cosine_similarity,
     _euclidean_distance,
 )
-from src.core.types import CortexEvent, MemoryEntry
+from src.core.types import MemoryEntry
 
 
 # ─── Helper fixtures ───────────────────────────────────────────────
