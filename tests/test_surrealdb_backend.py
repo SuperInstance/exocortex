@@ -5,7 +5,6 @@ CRUD operations, vector search, knowledge graph operations,
 and tier management. All tests use mocks — no real SurrealDB needed.
 """
 
-import asyncio
 import time
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -16,7 +15,7 @@ from src.memory.surrealdb_backend import (
     SurrealDBMemoryLayer,
     _cosine_similarity,
 )
-from src.memory import MemoryLayer, HOT_WINDOW_SECONDS, WARM_UNREINFORCED_HOURS
+from src.memory import MemoryLayer
 from src.core.types import MemoryEntry
 
 
@@ -214,7 +213,7 @@ class TestFallbackBehavior:
     @pytest.mark.asyncio
     async def test_get_recent_memories_fallback(self):
         layer = SurrealDBMemoryLayer()
-        entry = await layer.remember("recent", [1.0], "agent")
+        await layer.remember("recent", [1.0], "agent")
         results = await layer.get_recent_memories(0)
         assert len(results) > 0
 
@@ -336,7 +335,7 @@ class TestDreamCycleIntegration:
         old_entry = await layer.remember("old", [1.0], "agent")
         old_entry.created_at = old_time
 
-        new_entry = await layer.remember("new", [1.0], "agent")
+        await layer.remember("new", [1.0], "agent")
 
         recent = await layer.get_recent_memories(time.time() - 3600)
         contents = [e.content for e in recent]

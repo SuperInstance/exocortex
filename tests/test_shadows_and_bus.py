@@ -7,7 +7,7 @@ These test the untested modules: shadows, bus, and core types.
 import asyncio
 import time
 import pytest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock
 
 from src.core.types import (
     CortexEvent, CortexRequest, CortexResponse,
@@ -15,8 +15,7 @@ from src.core.types import (
     ComputeTier, ShadowMode, AgentInfo,
 )
 from src.shadows import (
-    ShadowColor, ShadowLayer, RenderedShadow,
-    classify_color, render_shadow, _format_time_ago,
+    ShadowColor, ShadowLayer, classify_color, render_shadow, _format_time_ago,
     GLYPH_TEMPLATES,
 )
 from src.bus import CorticalBus

@@ -7,7 +7,6 @@ import sys
 import os
 import time
 
-import pytest
 
 # Add parent dir to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -15,7 +14,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from mental_state import (
     AgentMentalState,
     MentalState,
-    SocialRelation,
     SocialDeltaDetector,
     PartialObservation,
     build_mental_signature,
